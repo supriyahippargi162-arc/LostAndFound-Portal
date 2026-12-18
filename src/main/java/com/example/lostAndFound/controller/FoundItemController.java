@@ -30,4 +30,33 @@ public class FoundItemController {
         List<FoundItem> listAll = foundItemService.getAllFoundItem();
         return listAll;
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<FoundItem> getItem(@PathVariable Long id){
+        FoundItem getfoundItem = foundItemService.getItem(id);
+
+        if(getfoundItem == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(getfoundItem);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<FoundItem> updateFoundItem(@PathVariable Long id,
+                                                     @RequestBody FoundItem foundItem){
+        FoundItem updatedItem = foundItemService.updateFoundItem(id, foundItem);
+        if(updatedItem == null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(updatedItem);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteFoundItem(@PathVariable Long id){
+        Boolean isDeleted = foundItemService.deleteFoundItem(id);
+        if(isDeleted == false){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Deleted");
+    }
 }
