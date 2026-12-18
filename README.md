@@ -5,3 +5,30 @@ Campus Lost and Found Portal.
 - Spring Boot
 - MySQL
 - Postman (for API testing)
+
+
+## Features
+
+- [x] Found item: create, list, get by id, update, delete
+- [ ] Lost item: create, list, get by id, update, delete
+- [ ] Login and registration
+- [ ] Search by keyword, category and location
+- [ ] Claim workflow (submit, approve, reject)
+
+## API endpoints
+
+### Found items
+
+| Method | URL | What it does |
+|---|---|---|
+| POST | /api/v1/found-items | Create a found item |
+| GET | /api/v1/found-items | List all found items |
+| GET | /api/v1/found-items/{id} | Get one found item |
+| PUT | /api/v1/found-items/{id} | Update a found item |
+| DELETE | /api/v1/found-items/{id} | Delete a found item |
+
+## How to run
+
+1. Create a MySQL database named lostfound_db.
+2. Copy your database settings into src/main/resources/application.properties.
+3. Run LostAndFoundApplication from IntelliJ.
