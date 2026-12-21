@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
 
@@ -13,9 +14,12 @@ public class FoundItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "The title should not be blank, null or empty")
     private String title;
     private String description;
+    @NotBlank(message = "The category should not be blank, null or empty")
     private String category;
+    @NotBlank(message = "The campus-location should not be blank, null or empty")
     private String campusLocation;
     private LocalDate dateFound;
     private String status;

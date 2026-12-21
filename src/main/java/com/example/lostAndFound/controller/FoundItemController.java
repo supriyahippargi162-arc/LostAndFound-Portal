@@ -2,6 +2,7 @@ package com.example.lostAndFound.controller;
 
 import com.example.lostAndFound.entity.FoundItem;
 import com.example.lostAndFound.service.FoundItemService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class FoundItemController {
     }
 
     @PostMapping
-    public ResponseEntity<FoundItem> createFoundItem(@RequestBody FoundItem foundItemReq){
+    public ResponseEntity<FoundItem> createFoundItem(@Valid @RequestBody FoundItem foundItemReq){
         FoundItem createdFoundItem = foundItemService.createFoundItem(foundItemReq);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdFoundItem);
 
@@ -43,7 +44,7 @@ public class FoundItemController {
 
     @PutMapping("/{id}")
     public ResponseEntity<FoundItem> updateFoundItem(@PathVariable Long id,
-                                                     @RequestBody FoundItem foundItem){
+                                                     @Valid @RequestBody FoundItem foundItem){
         FoundItem updatedItem = foundItemService.updateFoundItem(id, foundItem);
         if(updatedItem == null){
             return ResponseEntity.notFound().build();
