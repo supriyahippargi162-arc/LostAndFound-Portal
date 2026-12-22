@@ -35,9 +35,7 @@ public class LostItemController {
     @GetMapping("/{id}")
     public ResponseEntity<LostItem> getLostItem(@PathVariable Long id){
         LostItem lostItemById = lostItemService.getLostItem(id);
-        if(lostItemById == null){
-            return ResponseEntity.notFound().build();
-        }
+
         return ResponseEntity.ok(lostItemById);
     }
 
@@ -45,18 +43,14 @@ public class LostItemController {
     public ResponseEntity<LostItem> updateLostItem(@Valid @RequestBody LostItem lostItemReq,
                                                    @PathVariable Long id){
         LostItem updatedLostItem = lostItemService.updateLostItem(lostItemReq,id);
-        if(updatedLostItem == null){
-            return ResponseEntity.notFound().build();
-        }
+
         return ResponseEntity.ok(updatedLostItem);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteLostItem(@PathVariable Long id){
-        Boolean isDeleted = lostItemService.deleteLostItem(id);
-        if(isDeleted == false){
-            return ResponseEntity.notFound().build();
-        }
+        lostItemService.deleteLostItem(id);
+
         return ResponseEntity.ok("Deleted");
     }
 }

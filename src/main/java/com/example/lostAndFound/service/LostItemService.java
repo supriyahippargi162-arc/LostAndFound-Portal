@@ -1,7 +1,9 @@
 package com.example.lostAndFound.service;
 
 
+import com.example.lostAndFound.entity.FoundItem;
 import com.example.lostAndFound.entity.LostItem;
+import com.example.lostAndFound.exception.ItemNotFoundException;
 import com.example.lostAndFound.repository.LostItemRepository;
 import org.springframework.stereotype.Service;
 
@@ -27,39 +29,31 @@ public class LostItemService {
     }
 
     public LostItem getLostItem(Long id){
-        Optional<LostItem> serviceResp = lostItemRepository.findById(id);
-
-        if(serviceResp.isPresent()){
-            return serviceResp.get();
-        }
-        return null;
+        LostItem serviceResp = lostItemRepository.findById(id).
+                orElseThrow(()-> new ItemNotFoundException("LostItem with id "+id+" not found"));
+        return serviceResp;
     }
 
     public LostItem updateLostItem(LostItem lostItemReq, Long id){
-        Optional<LostItem> serviceResp = lostItemRepository.findById(id);
-        if(serviceResp.isEmpty()){
-            return null;
-        }
-        LostItem lostItemToSave = serviceResp.get();
+        LostItem existingItem = lostItemRepository.findById(id).
+                orElseThrow(()-> new ItemNotFoundException("LostItem with id "+id+" not found"));
 
-        lostItemToSave.setCampusLocation(lostItemReq.getCampusLocation());
-        lostItemToSave.setCategory(lostItemReq.getCategory());
-        lostItemToSave.setDateLost(lostItemReq.getDateLost());
-        lostItemToSave.setDescription(lostItemReq.getDescription());
-        lostItemToSave.setTitle(lostItemReq.getTitle());
-        lostItemToSave.setStatus(lostItemReq.getStatus());
+        existingItem.setCampusLocation(lostItemReq.getCampusLocation());
+        existingItem.setCategory(lostItemReq.getCategory());
+        existingItem.setDateLost(lostItemReq.getDateLost());
+        existingItem.setDescription(lostItemReq.getDescription());
+        existingItem.setTitle(lostItemReq.getTitle());
+        existingItem.setStatus(lostItemReq.getStatus());
 
-        return lostItemRepository.save(lostItemToSave);
+        return lostItemRepository.save(existingItem);
     }
-    public Boolean deleteLostItem(Long id){
-        Boolean serviceResp = lostItemRepository.existsById(id);
+    public void deleteLostItem(Long id){
+        LostItem serviceResp = lostItemRepository.findById(id).
+                orElseThrow(()-> new ItemNotFoundException("LostItem with id "+id+" not found"));
 
-        if(!serviceResp){
-            return false;
-        }
-        lostItemRepository.deleteById(id);
+        lostItemRepository.delete(serviceResp);
 
-        return true;
+
 
     }
 }
