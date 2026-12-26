@@ -1,27 +1,39 @@
 package com.example.lostAndFound.controller;
 
 import com.example.lostAndFound.entity.FoundItem;
+import com.example.lostAndFound.repository.UserRepository;
+import com.example.lostAndFound.security.CustomUserDetails;
 import com.example.lostAndFound.service.FoundItemService;
 import jakarta.validation.Valid;
+import org.springframework.boot.jpa.autoconfigure.EntityManagerFactoryBuilderCustomizer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.DuplicateFormatFlagsException;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/found-items")
 public class FoundItemController {
 
+
+
     FoundItemService foundItemService;
 
-    public FoundItemController(FoundItemService foundItemService){
+    public FoundItemController(FoundItemService foundItemService ){
         this.foundItemService = foundItemService;
+
+
     }
 
     @PostMapping
-    public ResponseEntity<FoundItem> createFoundItem(@Valid @RequestBody FoundItem foundItemReq){
-        FoundItem createdFoundItem = foundItemService.createFoundItem(foundItemReq);
+    public ResponseEntity<FoundItem> createFoundItem(@Valid @RequestBody FoundItem foundItemReq,
+                                                     @AuthenticationPrincipal CustomUserDetails customUserDetails){
+
+        FoundItem createdFoundItem = foundItemService.createFoundItem(foundItemReq,customUserDetails.getUsername());
         return ResponseEntity.status(HttpStatus.CREATED).body(createdFoundItem);
 
     }

@@ -1,8 +1,12 @@
 package com.example.lostAndFound.service;
 
 import com.example.lostAndFound.entity.FoundItem;
+import com.example.lostAndFound.entity.User;
+import com.example.lostAndFound.exception.DuplicateEmailException;
 import com.example.lostAndFound.exception.ItemNotFoundException;
+import com.example.lostAndFound.exception.UserNotFoundException;
 import com.example.lostAndFound.repository.FoundItemRepository;
+import com.example.lostAndFound.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,13 +15,21 @@ import java.util.List;
 @Service
 public class FoundItemService {
 
+    private final UserRepository userRepository;
     FoundItemRepository foundItemRepository;
 
-    public FoundItemService(FoundItemRepository foundItemRepository){
+    public FoundItemService(FoundItemRepository foundItemRepository, UserRepository userRepository){
         this.foundItemRepository = foundItemRepository;
+        this.userRepository = userRepository;
     }
 
-    public FoundItem createFoundItem(FoundItem foundItemReq){
+    public FoundItem createFoundItem(FoundItem foundItemReq, String email){
+
+        User user = userRepository.findByEmail(email).
+                orElseThrow(() ->new UserNotFoundException(email+" not found"));
+
+        foundItemReq.setUser(user);
+
         return foundItemRepository.save(foundItemReq);
     }
 
