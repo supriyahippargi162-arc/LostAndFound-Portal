@@ -20,4 +20,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
 
     }
+    @ExceptionHandler
+    public ResponseEntity handleDuplicateEmail(DuplicateEmailException ex){
+        Map<String,Object> body = new LinkedHashMap<>();
+        body.put("status",HttpStatus.CONFLICT.value());
+        body.put("message",ex.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
 }
