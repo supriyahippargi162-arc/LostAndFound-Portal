@@ -1,10 +1,12 @@
 package com.example.lostAndFound.controller;
 
 import com.example.lostAndFound.entity.LostItem;
+import com.example.lostAndFound.security.CustomUserDetails;
 import com.example.lostAndFound.service.LostItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +21,9 @@ public class LostItemController {
     }
 
     @PostMapping
-    public ResponseEntity<LostItem> createLostItem(@Valid @RequestBody LostItem lostItemReq){
-        LostItem createdLostItem = lostItemService.createLostItem(lostItemReq);
+    public ResponseEntity<LostItem> createLostItem(@Valid @RequestBody LostItem lostItemReq,
+                                                   @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        LostItem createdLostItem = lostItemService.createLostItem(lostItemReq,customUserDetails.getUsername());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(createdLostItem);
     }
