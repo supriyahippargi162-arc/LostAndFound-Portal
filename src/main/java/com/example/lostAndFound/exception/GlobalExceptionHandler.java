@@ -35,4 +35,12 @@ public class GlobalExceptionHandler {
         body.put("message",ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
+
+    @ExceptionHandler
+    public ResponseEntity handleAccessDenied (AccessDeniedException ex){
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("status",HttpStatus.FORBIDDEN.value());
+        body.put("message", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
+    }
 }

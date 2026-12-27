@@ -54,15 +54,17 @@ public class FoundItemController {
 
     @PutMapping("/{id}")
     public ResponseEntity<FoundItem> updateFoundItem(@PathVariable Long id,
-                                                     @Valid @RequestBody FoundItem foundItem){
-        FoundItem updatedItem = foundItemService.updateFoundItem(id, foundItem);
+                                                     @Valid @RequestBody FoundItem foundItem,
+                                                     @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        FoundItem updatedItem = foundItemService.updateFoundItem(id, foundItem,customUserDetails.getUsername());
 
         return ResponseEntity.ok(updatedItem);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteFoundItem(@PathVariable Long id){
-        foundItemService.deleteFoundItem(id);
+    public ResponseEntity<String> deleteFoundItem(@PathVariable Long id,
+                                                  @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        foundItemService.deleteFoundItem(id,customUserDetails.getUsername());
 
         return ResponseEntity.ok("Deleted");
     }
