@@ -44,15 +44,17 @@ public class LostItemController {
 
     @PutMapping("/{id}")
     public ResponseEntity<LostItem> updateLostItem(@Valid @RequestBody LostItem lostItemReq,
-                                                   @PathVariable Long id){
-        LostItem updatedLostItem = lostItemService.updateLostItem(lostItemReq,id);
+                                                   @PathVariable Long id,
+                                                   @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        LostItem updatedLostItem = lostItemService.updateLostItem(lostItemReq,id,customUserDetails.getUsername());
 
         return ResponseEntity.ok(updatedLostItem);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteLostItem(@PathVariable Long id){
-        lostItemService.deleteLostItem(id);
+    public ResponseEntity<String> deleteLostItem(@PathVariable Long id,
+                                                 @AuthenticationPrincipal CustomUserDetails customUserDetails){
+        lostItemService.deleteLostItem(id,customUserDetails.getUsername());
 
         return ResponseEntity.ok("Deleted");
     }

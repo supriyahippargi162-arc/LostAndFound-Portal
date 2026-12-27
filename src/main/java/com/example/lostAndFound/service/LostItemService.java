@@ -4,6 +4,7 @@ package com.example.lostAndFound.service;
 import com.example.lostAndFound.entity.FoundItem;
 import com.example.lostAndFound.entity.LostItem;
 import com.example.lostAndFound.entity.User;
+import com.example.lostAndFound.exception.AccessDeniedException;
 import com.example.lostAndFound.exception.ItemNotFoundException;
 import com.example.lostAndFound.exception.UserNotFoundException;
 import com.example.lostAndFound.repository.LostItemRepository;
@@ -41,9 +42,14 @@ public class LostItemService {
         return serviceResp;
     }
 
-    public LostItem updateLostItem(LostItem lostItemReq, Long id){
+    public LostItem updateLostItem(LostItem lostItemReq, Long id, String email){
         LostItem existingItem = lostItemRepository.findById(id).
                 orElseThrow(()-> new ItemNotFoundException("LostItem with id "+id+" not found"));
+
+        String ownerEmail = existingItem.getUser().getEmail();
+        if(!(email.equals(ownerEmail))){
+            throw new AccessDeniedException("Only owner can update the lost item");
+        }
 
         existingItem.setCampusLocation(lostItemReq.getCampusLocation());
         existingItem.setCategory(lostItemReq.getCategory());
@@ -54,13 +60,17 @@ public class LostItemService {
 
         return lostItemRepository.save(existingItem);
     }
-    public void deleteLostItem(Long id){
+    public void deleteLostItem(Long id, String email){
         LostItem serviceResp = lostItemRepository.findById(id).
                 orElseThrow(()-> new ItemNotFoundException("LostItem with id "+id+" not found"));
 
-        lostItemRepository.delete(serviceResp);
+        String ownerEmail = serviceResp.getUser().getEmail();
 
-
-
+        if(email.equals(ownerEmail)){
+            lostItemRepository.delete(serviceResp);
+        }
+        else{
+            throw new AccessDeniedException("Only owner can delete the lost items");
+        }
     }
 }
