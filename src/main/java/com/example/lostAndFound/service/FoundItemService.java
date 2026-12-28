@@ -11,6 +11,7 @@ import com.example.lostAndFound.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -75,7 +76,10 @@ public class FoundItemService {
       else{
           throw new AccessDeniedException("Only the owner of item can delete the item");
       }
+    }
 
-
+    public List<FoundItem> searchFoundItems(String keyword){
+        List<FoundItem> searchResp = foundItemRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(keyword,keyword);
+        return searchResp;
     }
 }

@@ -68,4 +68,10 @@ public class FoundItemController {
 
         return ResponseEntity.ok("Deleted");
     }
+
+    @GetMapping("/search")
+    public List<FoundItem> searchFoundItem(@RequestParam String keyword){
+        List<FoundItem> searchResults = foundItemService.searchFoundItems(keyword);
+        return searchResults;
+    }
 }
