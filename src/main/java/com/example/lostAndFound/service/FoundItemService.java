@@ -78,8 +78,15 @@ public class FoundItemService {
       }
     }
 
-    public List<FoundItem> searchFoundItems(String keyword){
-        List<FoundItem> searchResp = foundItemRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(keyword,keyword);
+    public List<FoundItem> searchFoundItems(String keyword,String location,String category){
+        String cleanKeyword = blankToNull(keyword);
+        String cleanLocation = blankToNull(location);
+        String cleanCategory = blankToNull(category);
+        List<FoundItem> searchResp = foundItemRepository.searchFoundItem(cleanKeyword,cleanLocation,cleanCategory);
         return searchResp;
+    }
+
+    private String blankToNull(String value){
+        return ((value == null )|| value.isBlank()?null:value.trim());
     }
 }

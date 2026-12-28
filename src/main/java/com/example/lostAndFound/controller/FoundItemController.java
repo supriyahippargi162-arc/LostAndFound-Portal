@@ -70,8 +70,10 @@ public class FoundItemController {
     }
 
     @GetMapping("/search")
-    public List<FoundItem> searchFoundItem(@RequestParam String keyword){
-        List<FoundItem> searchResults = foundItemService.searchFoundItems(keyword);
+    public List<FoundItem> searchFoundItem(@RequestParam(required = false) String keyword,
+                                           @RequestParam(required = false) String location,
+                                           @RequestParam(required = false)String category){
+        List<FoundItem> searchResults = foundItemService.searchFoundItems(keyword,location,category);
         return searchResults;
     }
 }
