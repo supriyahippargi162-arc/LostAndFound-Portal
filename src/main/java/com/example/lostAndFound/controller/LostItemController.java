@@ -58,4 +58,12 @@ public class LostItemController {
 
         return ResponseEntity.ok("Deleted");
     }
+
+    @GetMapping("/search")
+    public List<LostItem> searchLostItem(@RequestParam(required = false) String keyword,
+                                         @RequestParam(required = false) String location,
+                                         @RequestParam(required = false) String category){
+        List<LostItem> searchResult = lostItemService.searchLostItem(keyword, location, category);
+        return searchResult;
+    }
 }

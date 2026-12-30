@@ -73,4 +73,16 @@ public class LostItemService {
             throw new AccessDeniedException("Only owner can delete the lost items");
         }
     }
+
+    public List<LostItem> searchLostItem(String keyword, String location,String category){
+        String cleanKeyword = blankToNull(keyword);
+        String cleanLocation = blankToNull(location);
+        String cleanCategory = blankToNull(category);
+        List<LostItem> seachResp = lostItemRepository.searchLostItem(cleanKeyword,cleanLocation,cleanCategory);
+        return  seachResp;
+    }
+
+    private String blankToNull(String value){
+        return ((value == null )|| value.isBlank()?null:value.trim());
+    }
 }

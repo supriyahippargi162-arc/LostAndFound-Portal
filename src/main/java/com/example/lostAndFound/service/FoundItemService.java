@@ -87,6 +87,7 @@ public class FoundItemService {
     }
 
     private String blankToNull(String value){
+
         return ((value == null )|| value.isBlank()?null:value.trim());
     }
 }
