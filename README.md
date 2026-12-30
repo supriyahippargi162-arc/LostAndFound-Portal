@@ -13,7 +13,7 @@ Campus Lost and Found Portal.
 - [x] Lost item: create, list, get by id, update, delete
 - [x] Global Exception Handling
 - [x] Login and registration
-- [ ] Search by keyword, category and location
+- [x] Search by keyword, category and location
 - [ ] Claim workflow (submit, approve, reject)
 
 ## API endpoints
