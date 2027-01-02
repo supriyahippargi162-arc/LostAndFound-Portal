@@ -22,6 +22,8 @@ public class FoundItem {
     private String campusLocation;
     private LocalDate dateFound;
     private String status;
+    private String verificationQuestion;
+
 
     @ManyToOne
     @JoinColumn(name = "owner_id", nullable = false)
@@ -90,5 +92,13 @@ public class FoundItem {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getVerificationQuestion() {
+        return verificationQuestion;
+    }
+
+    public void setVerificationQuestion(String verificationQuestion) {
+        this.verificationQuestion = verificationQuestion;
     }
 }

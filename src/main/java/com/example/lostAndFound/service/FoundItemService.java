@@ -61,6 +61,7 @@ public class FoundItemService {
         existingItem.setDescription(foundItemReq.getDescription());
         existingItem.setStatus(foundItemReq.getStatus());
         existingItem.setTitle(foundItemReq.getTitle());
+        existingItem.setVerificationQuestion(foundItemReq.getVerificationQuestion());
 
         return foundItemRepository.save(existingItem);
     }
@@ -69,13 +70,13 @@ public class FoundItemService {
         FoundItem deleted = foundItemRepository.findById(id).
                 orElseThrow(()-> new ItemNotFoundException("FoundItem with id "+id+" not found"));
 
-      String ownerEmail = deleted.getUser().getEmail();
-      if(email.equals(ownerEmail)){
-          foundItemRepository.delete(deleted);
-      }
-      else{
-          throw new AccessDeniedException("Only the owner of item can delete the item");
-      }
+        String ownerEmail = deleted.getUser().getEmail();
+        if(email.equals(ownerEmail)){
+            foundItemRepository.delete(deleted);
+        }
+        else{
+            throw new AccessDeniedException("Only the owner of item can delete the item");
+        }
     }
 
     public List<FoundItem> searchFoundItems(String keyword,String location,String category){
